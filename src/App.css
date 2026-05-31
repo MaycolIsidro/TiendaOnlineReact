@@ -1,38 +1,399 @@
-.App {
-  text-align: center;
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    background: white;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.navbar h2 {
+    margin: 0;
+    font-size: 28px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.cart-button {
+    border: none;
+    background: #111;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .3s;
+    font-size: 16px;
 }
 
-.App-link {
-  color: #61dafb;
+.cart-button:hover {
+    transform: translateY(-2px);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* =========================
+   HOME
+========================= */
+
+.home {
+    padding: 30px 50px;
+}
+
+.home h1 {
+    margin-bottom: 25px;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* =========================
+   CATEGORIES
+========================= */
+
+.category-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.category-container button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    background: white;
+    transition: .3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+.category-container button:hover {
+    transform: translateY(-2px);
+}
+
+.active-category {
+    background: #111 !important;
+    color: white;
+    font-weight: bold;
+}
+
+/* =========================
+   PRODUCTS GRID
+========================= */
+
+.products-container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+/* =========================
+   PRODUCT CARD
+========================= */
+
+.card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,.08);
+    transition: .3s;
+    cursor: pointer;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 16px;
+    font-size: 20px;
+}
+
+.card p {
+    margin: 0 16px 16px;
+    color: #555;
+    font-size: 18px;
+}
+
+/* =========================
+   BOTON AGREGAR CARRITO
+========================= */
+
+.add-cart-btn {
+    margin: 16px;
+    width: calc(100% - 32px);
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    background: #111;
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.add-cart-btn:hover {
+    opacity: .9;
+}
+
+/* =========================
+   FAVORITE BUTTON
+========================= */
+
+.favorite-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+
+    cursor: pointer;
+    font-size: 22px;
+
+    padding: 0;
+    margin: 0;
+
+    z-index: 10;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.08);
+}
+
+/* =========================
+   CART SIDEBAR
+========================= */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    z-index: 999;
+}
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -360px;
+    width: 340px;
+    height: 100vh;
+    background: white;
+    transition: .3s;
+    padding: 25px;
+    box-shadow: -5px 0 30px rgba(0,0,0,.12);
+    z-index: 1000;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.cart-sidebar.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.cart-header button {
+    border: none;
+    background: #eee;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.cart-item {
+    border-bottom: 1px solid #eee;
+    padding: 20px 0;
+}
+
+.cart-item h4 {
+    margin: 0 0 10px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-controls button {
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* =========================
+   PRODUCT MODAL
+========================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.product-modal {
+    width: 500px;
+    max-width: 90%;
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    position: relative;
+    animation: fadeIn .2s ease;
+    box-sizing: border-box;
+}
+
+.product-modal img {
+    width: 100%;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.product-modal h2 {
+    margin-top: 0;
+}
+
+.product-modal button {
+    border: none;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: #111;
+    color: white;
+    cursor: pointer;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border: none;
+    background: #eee !important;
+    color: black !important;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #111;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 14px;
+    z-index: 3000;
+    animation: fadeUp .3s ease;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .home {
+        padding: 20px;
+    }
+
+    .products-container {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+
+    .product-modal {
+        width: 95%;
+        padding: 20px;
+    }
+
 }
